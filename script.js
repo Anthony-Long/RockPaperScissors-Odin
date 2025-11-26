@@ -1,3 +1,6 @@
+let humanScore = 0
+let computerScore = 0
+
 function getComputerChoice() {
     // Array Method
     // const randomNumForArr = Math.floor(Math.random() * 4)
@@ -23,4 +26,46 @@ function getComputerChoice() {
 }
 
 
-console.log(getComputerChoice())
+function getHumanChoice() {
+    let answer = 'rock'
+    answer = answer.toLowerCase()
+    return answer
+}
+
+const humanSelection = getHumanChoice();
+const computerSelection = getComputerChoice();
+
+console.log(computerSelection)
+
+function playRound(humanChoice, computerChoice) {
+    console.log(computerChoice + 'hi')
+    if (humanChoice === 'scissors' && computerChoice === 'rock') {
+        console.log('You lose!')
+        computerScore++
+    }
+    else if (humanChoice === 'rock' && computerChoice === 'paper') {
+        console.log('You lose!')
+        computerScore++
+    }
+    else if (humanChoice === 'paper' && computerChoice === 'scissors') {
+        console.log('You lose!')
+        computerScore++
+    }
+    else if (humanChoice === 'scissors' && computerChoice === 'paper') {
+        console.log('You Win!')
+        humanScore++
+    }
+    else if (humanChoice === 'rock' && computerChoice === 'scissors') {
+        console.log('You Win!')
+        humanScore++
+    }
+    else if (humanChoice === 'paper' && computerChoice === 'rock') {
+        console.log('You Win!')
+        humanScore++
+    }
+    else {
+        console.log('You both tie, no winners!')
+    }
+}
+
+playRound(humanSelection, computerSelection)
